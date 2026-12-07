@@ -3,60 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Event Gallery · Allied Elite Financial · Nassau, Bahamas</title>
-  <meta name="description" content="Photos and videos from the Allied Elite Financial event at Atlantis, Nassau, Bahamas." />
-  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <title>Photos &amp; Videos · Allied Elite Financial · Nassau, Bahamas</title>
+  <meta name="description" content="Photos and videos from the Allied Elite Financial trip to Atlantis Paradise Island, Nassau, Bahamas." />
+  <link rel="icon" href="assets/img/mark.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <img data-logo src="assets/img/logo.svg" alt="" />
-      <span class="brand-name"><span data-company>Allied Elite Financial</span><small>Nassau · Bahamas</small></span>
-    </a>
-    <a class="header-link" href="index.html">&larr; President's Message</a>
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Allied Elite Financial home">
+        <img class="mark" src="assets/img/mark.png" alt="" />
+        <img class="wordmark" src="assets/img/wordmark.png" alt="Allied Elite Financial" />
+      </a>
+      <a class="nav-link" href="index.html">&larr; President&rsquo;s message</a>
+    </div>
   </header>
 
   <main>
-    <section class="hero short" data-scene>
-      <div class="hero-content">
-        <span class="eyebrow" data-event-subtitle>Atlantis Paradise Island · Nassau, Bahamas</span>
-        <h1>Event <em>Gallery</em></h1>
-        <p class="lead">Tap any photo or video to view it full size, or download your favorites.</p>
+    <section class="hero compact" data-hero>
+      <div class="wrap">
+        <span class="eyebrow"><span><span data-event-venue>Atlantis Paradise Island</span>&nbsp;·&nbsp;<span data-event-location>Nassau, Bahamas</span></span></span>
+        <h1>Photos &amp; <strong class="grad">videos</strong></h1>
+        <p class="lead">Select any photo or video to view it full screen, or download your favorites.</p>
       </div>
     </section>
+    <div class="brand-rule" aria-hidden="true"></div>
 
-    <section class="section" id="gallery-section">
-      <!-- Optional access gate (shown only if accessCode is set in config.js) -->
-      <form class="gate" id="gate" hidden>
-        <div class="kicker" style="font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-2)">Guest Access</div>
-        <h2 style="font-family:var(--serif);font-size:2rem;margin:8px 0 0">Enter Your Access Code</h2>
-        <label class="sr-only" for="gate-code">Access code</label>
-        <input id="gate-code" type="password" autocomplete="off" placeholder="••••••" />
-        <div class="error" id="gate-error" role="alert"></div>
-        <button class="btn btn-gold" type="submit">Unlock Gallery</button>
-      </form>
+    <section class="section">
+      <div class="wrap">
+        <!-- Optional access gate (shown only if accessCode is set in config.js) -->
+        <form class="gate" id="gate" hidden>
+          <span class="label">Guest access</span>
+          <h2>Enter your <strong>access code</strong></h2>
+          <label class="sr-only" for="gate-code">Access code</label>
+          <input id="gate-code" type="password" autocomplete="off" placeholder="••••••" />
+          <div class="error" id="gate-error" role="alert"></div>
+          <button class="btn btn-dark" type="submit">Unlock gallery</button>
+        </form>
 
-      <div id="gallery" hidden>
-        <div class="toolbar">
-          <div class="chips" role="group" aria-label="Filter media" id="filters"></div>
-          <div class="cta-actions">
-            <span class="count" id="count"></span>
-            <a class="btn btn-ghost" id="download-all" hidden target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-              Download All
-            </a>
+        <div id="gallery" hidden>
+          <div class="toolbar">
+            <div class="chips" role="group" aria-label="Filter media" id="filters"></div>
+            <div class="toolbar-right">
+              <span class="count" id="count"></span>
+              <a class="btn btn-dark" id="download-all" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Download all</a>
+            </div>
           </div>
+          <div class="grid" id="grid"></div>
         </div>
-        <div class="grid" id="grid"></div>
       </div>
     </section>
   </main>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="lb-top">
       <div class="lb-title" id="lb-title"></div>
@@ -75,16 +76,15 @@
     </div>
     <div class="lb-bottom">
       <span class="lb-counter" id="lb-counter"></span>
-      <button class="btn btn-gold" id="lb-download">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-        Download
-      </button>
+      <button class="btn btn-primary" id="lb-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Download</button>
     </div>
   </div>
 
   <footer class="site-footer">
-    <div class="brand"><img data-logo src="assets/img/logo.svg" alt="" /><span class="brand-name" data-company>Allied Elite Financial</span></div>
-    <div>&copy; <span data-year></span> <span data-company>Allied Elite Financial</span>. All rights reserved.</div>
+    <div class="wrap">
+      <img src="assets/img/logo.png" alt="Allied Elite Financial, an AmeriLife company" />
+      <div>&copy; <span data-year></span> <span data-company>Allied Elite Financial</span>. All rights reserved.</div>
+    </div>
   </footer>
 
   <script src="assets/js/config.js"></script>

@@ -4,68 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Thank You · Allied Elite Financial · Nassau, Bahamas</title>
-  <meta name="description" content="A thank-you from Allied Elite Financial for joining us at Atlantis, Nassau, Bahamas." />
-  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <meta name="description" content="A thank-you from Allied Elite Financial for joining us at Atlantis Paradise Island, Nassau, Bahamas." />
+  <link rel="icon" href="assets/img/mark.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <img data-logo src="assets/img/logo.svg" alt="" />
-      <span class="brand-name"><span data-company>Allied Elite Financial</span><small>Nassau · Bahamas</small></span>
-    </a>
-    <a class="header-link" href="gallery.html">Event Gallery</a>
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Allied Elite Financial home">
+        <img class="mark" src="assets/img/mark.png" alt="" />
+        <img class="wordmark" src="assets/img/wordmark.png" alt="Allied Elite Financial" />
+      </a>
+      <a class="nav-link" href="gallery.html">Photos &amp; Videos</a>
+    </div>
   </header>
 
   <main>
-    <section class="hero" data-scene>
-      <div class="hero-content">
-        <span class="eyebrow" data-event-subtitle>Atlantis Paradise Island · Nassau, Bahamas</span>
-        <h1>Thank You for <em>Joining Us</em> in Paradise</h1>
-        <p class="lead">From the turquoise waters of Paradise Island to every celebration in between — this was a moment to remember. A message from our President.</p>
-        <a class="scroll-cue" href="#message">Watch the message<span></span></a>
+    <section class="hero full" data-hero>
+      <div class="wrap">
+        <span class="eyebrow"><span><span data-event-venue>Atlantis Paradise Island</span>&nbsp;·&nbsp;<span data-event-location>Nassau, Bahamas</span></span></span>
+        <h1>Thank you for making Nassau <strong class="grad">unforgettable.</strong></h1>
+        <p class="lead">It was an honor to celebrate this year with you. Below is a personal message from our President, followed by every photo and video from the trip.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#message">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch the message
+          </a>
+          <a class="btn btn-outline" href="gallery.html">View photos &amp; videos</a>
+        </div>
+        <div class="hero-meta">
+          <div>Destination<b data-event-location>Nassau, Bahamas</b></div>
+          <div>Venue<b data-event-venue>Atlantis Paradise Island</b></div>
+          <div>Dates<b data-event-dates>December 2026</b></div>
+        </div>
       </div>
     </section>
+    <div class="brand-rule" aria-hidden="true"></div>
 
     <section class="section" id="message">
-      <div class="section-title reveal">
-        <div class="kicker">A Personal Message</div>
-        <h2>From Our President</h2>
-        <div class="divider" aria-hidden="true">✦</div>
-      </div>
-
-      <div class="video-card reveal">
-        <div class="video-frame" id="president-video"></div>
-      </div>
-
-      <div class="signature reveal">
-        <blockquote id="president-message"></blockquote>
-        <div class="who" id="president-name"></div>
-        <div class="role" id="president-title"></div>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">A message from our President</span>
+            <h2>Thank you, <strong>from all of us.</strong></h2>
+          </div>
+        </div>
+        <div class="video-frame reveal" id="president-video"></div>
+        <div class="message reveal">
+          <div class="who"><b id="president-name"></b><span id="president-title"></span></div>
+          <blockquote id="president-message"></blockquote>
+        </div>
       </div>
     </section>
 
-    <section class="section cta">
-      <div class="section-title reveal">
-        <div class="kicker">Relive the Memories</div>
-        <h2>Your Event Photos &amp; Videos</h2>
-        <p>Browse, view, and download every moment from our time at Atlantis.</p>
-      </div>
-      <div class="cta-actions reveal">
-        <a class="btn btn-gold btn-lg" href="gallery.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>
-          View Photos &amp; Videos
-        </a>
+    <section class="section mist">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <img class="hero-mark" src="assets/img/mark.png" alt="" aria-hidden="true" />
+          <div>
+            <span class="label">Relive the trip</span>
+            <h2>Your photos &amp; <strong>videos</strong></h2>
+            <p>View, download and share every moment from Atlantis in full resolution.</p>
+          </div>
+          <a class="btn btn-primary" href="gallery.html">
+            Open the gallery
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="brand"><img data-logo src="assets/img/logo.svg" alt="" /><span class="brand-name" data-company>Allied Elite Financial</span></div>
-    <div>&copy; <span data-year></span> <span data-company>Allied Elite Financial</span>. All rights reserved.</div>
+    <div class="wrap">
+      <img src="assets/img/logo.png" alt="Allied Elite Financial, an AmeriLife company" />
+      <div>&copy; <span data-year></span> <span data-company>Allied Elite Financial</span>. All rights reserved.</div>
+    </div>
   </footer>
 
   <script src="assets/js/config.js"></script>
@@ -81,7 +98,7 @@
       const v = p.video || {};
       const idFrom = (s, re) => { const m = String(s).match(re); return m ? m[1] : s; };
       const missing = () => {
-        frame.innerHTML = '<div class="video-missing"><div><strong>Video coming soon</strong>Add the president\'s video in <code>assets/js/config.js</code>.</div></div>';
+        frame.innerHTML = '<div class="video-missing"><div><img src="assets/img/mark.png" alt=""><strong>Video coming soon</strong>The President\'s message will appear here.</div></div>';
       };
 
       if (!v.src) return missing();

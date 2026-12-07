@@ -3,12 +3,16 @@
    ========================================================================== */
 window.SITE_CONFIG = {
   company: "Allied Elite Financial",
-  logo: "assets/img/logo.svg",          // replace with the official logo file
 
   event: {
     title: "Nassau 2026",
-    subtitle: "Atlantis Paradise Island · Nassau, Bahamas",
+    venue: "Atlantis Paradise Island",
+    location: "Nassau, Bahamas",
     dates: "December 2026",
+    /* Optional: a wide photo from the trip (e.g. the resort or the beach) to use
+       behind the headline, like "media/photos/hero.jpg". Leave "" for the
+       brand-color water background.                                          */
+    heroImage: "",
   },
 
   president: {

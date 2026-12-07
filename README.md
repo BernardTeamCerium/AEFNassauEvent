@@ -9,7 +9,8 @@ There is no build step. Everything you need to change is in **`assets/js/config.
 
 ## Setup checklist
 
-1. **Logo**: replace `assets/img/logo.svg` with the official logo, or point `logo` in `config.js` to your file.
+1. **Logo**: already in place, made from the official logo: `logo.png` (full), `mark.png` (icon), `wordmark.png` (header text) in `assets/img/`.
+   - **Hero photo (optional):** set `event.heroImage` to a wide photo from the trip. It appears behind the headline under a dark brand-color overlay.
 2. **President's video**:
    - *Self-hosted:* save it as `media/videos/president-thank-you.mp4`, or
    - *YouTube/Vimeo:* set `president.video.type` to `"youtube"` or `"vimeo"` and paste the link into `src`. An unlisted video works.
