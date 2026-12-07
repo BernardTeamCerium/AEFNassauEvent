@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thank You · Allied Elite Financial · Nassau, Bahamas</title>
+  <meta name="description" content="A thank-you from Allied Elite Financial for joining us at Atlantis, Nassau, Bahamas." />
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img data-logo src="assets/img/logo.svg" alt="" />
+      <span class="brand-name"><span data-company>Allied Elite Financial</span><small>Nassau · Bahamas</small></span>
+    </a>
+    <a class="header-link" href="gallery.html">Event Gallery</a>
+  </header>
+
+  <main>
+    <section class="hero" data-scene>
+      <div class="hero-content">
+        <span class="eyebrow" data-event-subtitle>Atlantis Paradise Island · Nassau, Bahamas</span>
+        <h1>Thank You for <em>Joining Us</em> in Paradise</h1>
+        <p class="lead">From the turquoise waters of Paradise Island to every celebration in between — this was a moment to remember. A message from our President.</p>
+        <a class="scroll-cue" href="#message">Watch the message<span></span></a>
+      </div>
+    </section>
+
+    <section class="section" id="message">
+      <div class="section-title reveal">
+        <div class="kicker">A Personal Message</div>
+        <h2>From Our President</h2>
+        <div class="divider" aria-hidden="true">✦</div>
+      </div>
+
+      <div class="video-card reveal">
+        <div class="video-frame" id="president-video"></div>
+      </div>
+
+      <div class="signature reveal">
+        <blockquote id="president-message"></blockquote>
+        <div class="who" id="president-name"></div>
+        <div class="role" id="president-title"></div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="section-title reveal">
+        <div class="kicker">Relive the Memories</div>
+        <h2>Your Event Photos &amp; Videos</h2>
+        <p>Browse, view, and download every moment from our time at Atlantis.</p>
+      </div>
+      <div class="cta-actions reveal">
+        <a class="btn btn-gold btn-lg" href="gallery.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>
+          View Photos &amp; Videos
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand"><img data-logo src="assets/img/logo.svg" alt="" /><span class="brand-name" data-company>Allied Elite Financial</span></div>
+    <div>&copy; <span data-year></span> <span data-company>Allied Elite Financial</span>. All rights reserved.</div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      const p = window.SITE_CONFIG.president;
+      document.getElementById("president-message").textContent = "“" + p.message + "”";
+      document.getElementById("president-name").textContent = p.name;
+      document.getElementById("president-title").textContent = p.title;
+
+      const frame = document.getElementById("president-video");
+      const v = p.video || {};
+      const idFrom = (s, re) => { const m = String(s).match(re); return m ? m[1] : s; };
+      const missing = () => {
+        frame.innerHTML = '<div class="video-missing"><div><strong>Video coming soon</strong>Add the president\'s video in <code>assets/js/config.js</code>.</div></div>';
+      };
+
+      if (!v.src) return missing();
+      if (v.type === "youtube") {
+        const id = idFrom(v.src, /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1" title="Message from our President" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      } else if (v.type === "vimeo") {
+        const id = idFrom(v.src, /vimeo\.com\/(?:video\/)?(\d+)/);
+        frame.innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(id)}?title=0&byline=0&portrait=0" title="Message from our President" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        if (v.poster) video.poster = v.poster;
+        video.src = v.src;
+        video.addEventListener("error", missing, { once: true });
+        frame.appendChild(video);
+      }
+    })();
+  </script>
+</body>
+</html>
