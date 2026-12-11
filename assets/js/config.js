@@ -41,9 +41,8 @@ window.SITE_CONFIG = {
   recap: {
     enabled: true,
     video: {
-      type: "file",
-      src: "",
-      poster: "",
+      type: "vimeo",
+      src: "https://vimeo.com/1254703558/16ec2ab75c",
     },
   },
 
