@@ -130,6 +130,8 @@ a { color: inherit; }
 .cat-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .cat-link { display: inline-flex; align-items: center; gap: 10px; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--ink); padding: 9px 10px 9px 16px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s ease; }
 .cat-link:hover { border-color: var(--ink); }
+.cat-link.video-link { color: #fff; background: var(--ink); border-color: var(--ink); }
+.cat-link.video-link span { background: rgba(255, 255, 255, .15); }
 .cat-link span { font-size: .68rem; letter-spacing: 0; min-width: 24px; padding: 2px 7px; border-radius: 999px; background: var(--mist); text-align: center; }
 @media (max-width: 640px) {
   .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; gap: 8px; }
@@ -166,6 +168,39 @@ a { color: inherit; }
 .tile:hover .dl, .tile:focus-within .dl { opacity: 1; }
 @media (hover: none) { .tile .dl, .tile .meta { opacity: 1; } }
 .empty { text-align: center; padding: 70px 20px; color: var(--muted); grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: var(--radius); }
+
+/* ---------- Gallery: section jump bar, videos ---------- */
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: clamp(40px, 6vw, 64px); }
+.jump a:not(.btn) { display: inline-flex; align-items: center; gap: 10px; font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--ink); padding: 12px 12px 12px 20px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s ease; }
+.jump a:not(.btn):hover { border-color: var(--ink); }
+.jump a span:empty { display: none; }
+.jump a span { font-size: .68rem; letter-spacing: 0; min-width: 24px; padding: 2px 8px; border-radius: 999px; background: var(--mist); text-align: center; }
+.jump .btn { margin-left: auto; }
+.media-section { scroll-margin-top: 96px; }
+.media-section + .media-section { margin-top: clamp(64px, 9vw, 110px); padding-top: clamp(56px, 8vw, 90px); border-top: 1px solid var(--line); }
+.media-section .section-head { margin-bottom: 28px; }
+.video-grid { display: grid; gap: 28px 22px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.v-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--ink); }
+.v-thumb::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--brand); z-index: 2; }
+.v-thumb img, .v-thumb video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.v-thumb:hover img, .v-thumb:hover video { transform: scale(1.04); }
+.v-thumb .play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(19, 11, 43, .18); }
+.v-thumb .play i { width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .94); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); transition: transform .2s ease; }
+.v-thumb:hover .play i { transform: scale(1.08); }
+.v-thumb .play i::after { content: ""; border-left: 17px solid var(--ink); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 5px; }
+.v-thumb:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.v-dur { position: absolute; right: 10px; bottom: 10px; font-size: .72rem; font-weight: 600; color: #fff; background: rgba(19, 11, 43, .8); padding: 3px 8px; border-radius: 6px; }
+.v-meta { display: flex; align-items: start; justify-content: space-between; gap: 14px; padding-top: 14px; }
+.v-meta h3 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
+.v-meta p { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+.icon-btn.light { color: var(--ink); background: #fff; border-color: var(--line); flex: none; width: 42px; height: 42px; }
+.icon-btn.light:hover { border-color: var(--ink); background: #fff; }
+.icon-btn.light svg { width: 18px; height: 18px; }
+.video-empty { display: grid; justify-items: center; gap: 4px; padding: 48px 20px; background: var(--mist); border-style: solid; }
+.video-empty img { width: 54px; margin-bottom: 10px; }
+.video-empty strong { color: var(--ink); font-weight: 600; }
+.lb-embed { width: min(100%, calc((100vh - 170px) * 16 / 9)); aspect-ratio: 16 / 9; }
+.lb-embed iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; background: #000; }
 
 /* ---------- Lightbox ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 100; display: none; background: rgba(13, 8, 32, .96); color: #fff; }

@@ -24,10 +24,10 @@
   });
 
   // Preview mosaic
-  const items = cfg.gallery.items || [];
-  if (!items.length) { $("preview").hidden = true; return; }
-  const photos = items.filter((i) => i.type !== "video").length;
-  const videos = items.length - photos;
+  const all = cfg.gallery.items || [];
+  const items = all.filter((i) => i.type !== "video");   // the mosaic shows photos; videos get their own link
+  const videos = all.length - items.length, photos = items.length;
+  if (!all.length) { $("preview").hidden = true; return; }
   $("preview-count").textContent = [photos && `${photos} photo${photos === 1 ? "" : "s"}`, videos && `${videos} video${videos === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
 
   let picks = (cfg.gallery.featured || []).map((src) => items.find((i) => i.src === src)).filter(Boolean);
@@ -60,6 +60,8 @@
   // category shortcuts
   const counts = {};
   items.forEach((i) => i.category && (counts[i.category] = (counts[i.category] || 0) + 1));
-  $("preview-cats").innerHTML = Object.entries(counts).map(([c, n]) =>
-    `<a class="cat-link" href="gallery.html?category=${encodeURIComponent(c)}">${esc(c)}<span>${n}</span></a>`).join("");
+  $("preview-cats").innerHTML =
+    (videos ? `<a class="cat-link video-link" href="gallery.html#videos">▶&nbsp; Videos<span>${videos}</span></a>` : "") +
+    Object.entries(counts).map(([c, n]) =>
+      `<a class="cat-link" href="gallery.html?category=${encodeURIComponent(c)}">${esc(c)}<span>${n}</span></a>`).join("");
 })();

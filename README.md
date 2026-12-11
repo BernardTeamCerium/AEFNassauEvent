@@ -21,7 +21,8 @@ There is no build step. Everything you need to change is in **`assets/js/config.
    { type: "photo", src: "media/photos/IMG_0012.jpg", title: "Welcome Dinner", category: "Gala" },
    { type: "video", src: "media/videos/highlights.mp4", thumb: "media/photos/highlights.jpg", title: "Highlights" },
    ```
-   The homepage previews 8 of them; choose which with `gallery.featured` (leave it empty to pick automatically).
+   Videos go in the same list with `type: "video"` and appear in the gallery's separate **Videos** section. A video can be an MP4 or a YouTube/Vimeo link, with optional `duration`, `description` and `download` link (see the comments in `config.js`).
+   The homepage previews 8 photos; choose which with `gallery.featured` (leave it empty to pick automatically).
 5. **Optional:**
    - `downloadAllUrl`: a link to a shared Google Drive, Dropbox or OneDrive folder, or a .zip file, for one-click "Download All".
    - `accessCode`: a simple code guests must enter to open the gallery. This keeps casual visitors out but is **not** real security.

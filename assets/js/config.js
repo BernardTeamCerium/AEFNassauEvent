@@ -67,10 +67,13 @@ window.SITE_CONFIG = {
       "media/photos/royal-towers/aef-nassau-royal-towers-11.jpg",
     ],
 
-    /* Each item:
-       { type: "photo" | "video", src: "...", thumb?: "...", title?: "...", category?: "..." }
-       - src may be a local path (media/photos/...) or a full https:// URL.
-       - For videos, "thumb" is the preview image (optional).               */
+    /* Each item appears in the Photos or the Videos section by its type.
+       Photo: { type: "photo", src: "...", thumb?: "...", title?: "...", category?: "..." }
+       Video: { type: "video", src: "...", thumb?: "...", title?: "...", duration?: "2:45",
+                description?: "...", download?: "..." }
+       - A video's src can be an MP4 you host, or a YouTube / Vimeo link.
+       - "download" is an optional link for the Download button (e.g. a Dropbox
+         file link); without it, YouTube/Vimeo videos show no Download button. */
     items: [
       { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-01.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-01.jpg", title: "Welcome Party 1", category: "Welcome Party" },
       { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-02.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-02.jpg", title: "Welcome Party 2", category: "Welcome Party" },
