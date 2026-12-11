@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
     /* Optional: a wide photo from the trip (e.g. the resort or the beach) to use
        behind the headline, like "media/photos/hero.jpg". Leave "" for the
        brand-color water background.                                          */
-    heroImage: "media/photos/hero.jpg",
+    heroImage: "",
   },
 
   president: {
@@ -29,7 +29,19 @@ window.SITE_CONFIG = {
     video: {
       type: "file",
       src: "media/videos/president-thank-you.mp4",
-      poster: "media/photos/hero.jpg", // still image shown before play
+      poster: "", // optional still image shown before play
+    },
+  },
+
+  /* Event recap / highlight video, shown after the President's message.
+     Same video options as above. Leave src "" to show a "coming soon" card,
+     or set enabled: false to hide the section entirely.                     */
+  recap: {
+    enabled: true,
+    video: {
+      type: "file",
+      src: "",
+      poster: "",
     },
   },
 
@@ -41,6 +53,19 @@ window.SITE_CONFIG = {
     /* Optional simple access code for the gallery. Leave "" for no code.
        NOTE: this only keeps casual visitors out — it is not real security.  */
     accessCode: "",
+
+    /* Photos/videos shown in the preview on the homepage (by src). Leave the
+       list empty to pick a few automatically from each category.            */
+    featured: [
+      "media/photos/welcome-party/aef-nassau-welcome-party-01.jpg",
+      "media/photos/aquaventure/aef-nassau-aquaventure-10.jpg",
+      "media/photos/royal-towers/aef-nassau-royal-towers-08.jpg",
+      "media/photos/evening/aef-nassau-evening-05.jpg",
+      "media/photos/welcome-party/aef-nassau-welcome-party-20.jpg",
+      "media/photos/aquaventure/aef-nassau-aquaventure-07.jpg",
+      "media/photos/evening/aef-nassau-evening-03.jpg",
+      "media/photos/royal-towers/aef-nassau-royal-towers-11.jpg",
+    ],
 
     /* Each item:
        { type: "photo" | "video", src: "...", thumb?: "...", title?: "...", category?: "..." }

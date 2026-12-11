@@ -14,13 +14,14 @@ There is no build step. Everything you need to change is in **`assets/js/config.
 2. **President's video**:
    - *Self-hosted:* save it as `media/videos/president-thank-you.mp4`, or
    - *YouTube/Vimeo:* set `president.video.type` to `"youtube"` or `"vimeo"` and paste the link into `src`. An unlisted video works.
-3. **President's name, title and message**: edit `president.name`, `president.title` and `president.message`.
+3. **Recap video (optional):** add a highlight video under `recap.video` (same options as the President's video). Until then the section shows "Recap video coming soon"; set `recap.enabled: false` to hide it.
+4. **President's name, title and message**: edit `president.name`, `president.title` and `president.message`.
 4. **Photos and videos**: copy them into `media/photos/` and `media/videos/`, then list each one in `gallery.items`:
    ```js
    { type: "photo", src: "media/photos/IMG_0012.jpg", title: "Welcome Dinner", category: "Gala" },
    { type: "video", src: "media/videos/highlights.mp4", thumb: "media/photos/highlights.jpg", title: "Highlights" },
    ```
-   Then delete the `sample-*.svg` entries and files.
+   The homepage previews 8 of them; choose which with `gallery.featured` (leave it empty to pick automatically).
 5. **Optional:**
    - `downloadAllUrl`: a link to a shared Google Drive, Dropbox or OneDrive folder, or a .zip file, for one-click "Download All".
    - `accessCode`: a simple code guests must enter to open the gallery. This keeps casual visitors out but is **not** real security.

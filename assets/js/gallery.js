@@ -52,6 +52,13 @@
       render();
     });
     render();
+
+    // Links from the homepage: ?category=Aquaventure filters, ?open=<src> opens one item
+    const q = new URLSearchParams(location.search);
+    const cat = q.get("category");
+    if (cat) [...filters.querySelectorAll(".chip")].find((c) => c.dataset.filter === "cat:" + cat)?.click();
+    const want = q.get("open");
+    if (want) { const i = view.findIndex((x) => x.src === want); if (i >= 0) open(i); }
   }
 
   function render() {

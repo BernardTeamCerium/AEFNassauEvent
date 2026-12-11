@@ -60,19 +60,35 @@
       </div>
     </section>
 
-    <section class="section mist">
+    <section class="section mist" id="recap">
       <div class="wrap">
-        <div class="cta-band reveal">
-          <img class="hero-mark" src="assets/img/mark.png" alt="" aria-hidden="true" />
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Event recap</span>
+            <h2>The Trip <strong>in Motion</strong></h2>
+          </div>
+          <p>From the welcome party to Aquaventure, relive the highlights of our time together at Atlantis.</p>
+        </div>
+        <div class="video-frame reveal" id="recap-video"></div>
+      </div>
+    </section>
+
+    <section class="section" id="preview">
+      <div class="wrap">
+        <div class="section-head reveal">
           <div>
             <span class="label">Relive the trip</span>
             <h2>Your Photos &amp; <strong>Videos</strong></h2>
-            <p>View, download and share every moment from Atlantis in full resolution.</p>
           </div>
-          <a class="btn btn-primary" href="gallery.html">
+          <a class="btn btn-dark" href="gallery.html">
             Open the gallery
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </a>
+        </div>
+        <div class="mosaic reveal" id="mosaic"></div>
+        <div class="preview-foot reveal">
+          <span class="count" id="preview-count"></span>
+          <nav class="cat-links" id="preview-cats" aria-label="Browse by category"></nav>
         </div>
       </div>
     </section>
@@ -87,38 +103,6 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
-  <script>
-    (function () {
-      const p = window.SITE_CONFIG.president;
-      document.getElementById("president-message").textContent = "“" + p.message + "”";
-      document.getElementById("president-name").textContent = p.name;
-      document.getElementById("president-title").textContent = p.title;
-
-      const frame = document.getElementById("president-video");
-      const v = p.video || {};
-      const idFrom = (s, re) => { const m = String(s).match(re); return m ? m[1] : s; };
-      const missing = () => {
-        frame.innerHTML = '<div class="video-missing"><div><img src="assets/img/mark.png" alt=""><strong>Video coming soon</strong>The President\'s message will appear here.</div></div>';
-      };
-
-      if (!v.src) return missing();
-      if (v.type === "youtube") {
-        const id = idFrom(v.src, /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
-        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1" title="Message from our President" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-      } else if (v.type === "vimeo") {
-        const id = idFrom(v.src, /vimeo\.com\/(?:video\/)?(\d+)/);
-        frame.innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(id)}?title=0&byline=0&portrait=0" title="Message from our President" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-      } else {
-        const video = document.createElement("video");
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        if (v.poster) video.poster = v.poster;
-        video.src = v.src;
-        video.addEventListener("error", missing, { once: true });
-        frame.appendChild(video);
-      }
-    })();
-  </script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>
