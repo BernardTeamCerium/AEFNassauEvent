@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   },
 
   president: {
-    name: "Company President",          // e.g. "Jane Doe"
+    name: "Pete Russo",
     title: "President, Allied Elite Financial",
     message:
       "Thank you for joining us in paradise. Your dedication made this year " +
