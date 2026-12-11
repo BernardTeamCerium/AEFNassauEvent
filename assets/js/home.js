@@ -13,6 +13,11 @@
     title: "Message from our President",
     soonText: "The President's message will appear here.",
   });
+  // "Watch the Message" counts as a click, so the video can start with sound.
+  document.querySelectorAll('a[href="#message"]').forEach((a) => a.addEventListener("click", () => {
+    const f = $("president-video");
+    if (f.playWithSound) f.playWithSound();
+  }));
 
   // Recap
   const recap = cfg.recap || {};

@@ -25,11 +25,13 @@ window.SITE_CONFIG = {
     /* The thank-you video. Pick ONE type:
        - "file":    an MP4 you host, e.g. "media/videos/president-thank-you.mp4"
        - "youtube": a YouTube link or ID (unlisted works well)
-       - "vimeo":   a Vimeo link or ID                                         */
+       - "vimeo":   a Vimeo link or ID (unlisted links keep their /hash part)
+       autoplay: true (Vimeo) starts it muted when it scrolls into view, shows
+       a "Tap for sound" button, and stops back at the start when it ends.    */
     video: {
-      type: "file",
-      src: "media/videos/president-thank-you.mp4",
-      poster: "", // optional still image shown before play
+      type: "vimeo",
+      src: "https://vimeo.com/1254669731/7b92459df8",
+      autoplay: true, // starts muted when scrolled into view, stops at the end
     },
   },
 
