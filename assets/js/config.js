@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
     /* Optional: a wide photo from the trip (e.g. the resort or the beach) to use
        behind the headline, like "media/photos/hero.jpg". Leave "" for the
        brand-color water background.                                          */
-    heroImage: "",
+    heroImage: "media/photos/hero.jpg",
   },
 
   president: {
@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
     video: {
       type: "file",
       src: "media/videos/president-thank-you.mp4",
-      poster: "media/photos/sample-1.svg", // still image shown before play
+      poster: "media/photos/hero.jpg", // still image shown before play
     },
   },
 
@@ -47,12 +47,53 @@ window.SITE_CONFIG = {
        - src may be a local path (media/photos/...) or a full https:// URL.
        - For videos, "thumb" is the preview image (optional).               */
     items: [
-      { type: "photo", src: "media/photos/sample-1.svg", title: "Royal Towers",     category: "Resort" },
-      { type: "photo", src: "media/photos/sample-2.svg", title: "Ocean Ballroom",   category: "Gala" },
-      { type: "photo", src: "media/photos/sample-3.svg", title: "Paradise Beach",   category: "Resort" },
-      { type: "photo", src: "media/photos/sample-4.svg", title: "Sunset Reception", category: "Gala" },
-      { type: "photo", src: "media/photos/sample-5.svg", title: "Awards Night",     category: "Awards" },
-      { type: "photo", src: "media/photos/sample-6.svg", title: "Team Photo",       category: "Team" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-01.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-01.jpg", title: "Welcome Party 1", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-02.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-02.jpg", title: "Welcome Party 2", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-03.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-03.jpg", title: "Welcome Party 3", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-04.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-04.jpg", title: "Welcome Party 4", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-05.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-05.jpg", title: "Welcome Party 5", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-06.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-06.jpg", title: "Welcome Party 6", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-07.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-07.jpg", title: "Welcome Party 7", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-08.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-08.jpg", title: "Welcome Party 8", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-09.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-09.jpg", title: "Welcome Party 9", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-10.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-10.jpg", title: "Welcome Party 10", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-11.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-11.jpg", title: "Welcome Party 11", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-12.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-12.jpg", title: "Welcome Party 12", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-13.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-13.jpg", title: "Welcome Party 13", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-14.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-14.jpg", title: "Welcome Party 14", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-15.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-15.jpg", title: "Welcome Party 15", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-16.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-16.jpg", title: "Welcome Party 16", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-17.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-17.jpg", title: "Welcome Party 17", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-18.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-18.jpg", title: "Welcome Party 18", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-19.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-19.jpg", title: "Welcome Party 19", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-20.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-20.jpg", title: "Welcome Party 20", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-21.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-21.jpg", title: "Welcome Party 21", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-22.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-22.jpg", title: "Welcome Party 22", category: "Welcome Party" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-01.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-01.jpg", title: "Royal Towers 1", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-02.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-02.jpg", title: "Royal Towers 2", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-03.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-03.jpg", title: "Royal Towers 3", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-04.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-04.jpg", title: "Royal Towers 4", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-05.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-05.jpg", title: "Royal Towers 5", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-06.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-06.jpg", title: "Royal Towers 6", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-07.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-07.jpg", title: "Royal Towers 7", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-08.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-08.jpg", title: "Royal Towers 8", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-09.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-09.jpg", title: "Royal Towers 9", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-10.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-10.jpg", title: "Royal Towers 10", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-11.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-11.jpg", title: "Royal Towers 11", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/royal-towers/aef-nassau-royal-towers-12.jpg", thumb: "media/photos/royal-towers/thumbs/aef-nassau-royal-towers-12.jpg", title: "Royal Towers 12", category: "Royal Towers" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-01.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-01.jpg", title: "Aquaventure 1", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-02.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-02.jpg", title: "Aquaventure 2", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-03.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-03.jpg", title: "Aquaventure 3", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-04.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-04.jpg", title: "Aquaventure 4", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-05.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-05.jpg", title: "Aquaventure 5", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-06.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-06.jpg", title: "Aquaventure 6", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-07.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-07.jpg", title: "Aquaventure 7", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/aquaventure/aef-nassau-aquaventure-08.jpg", thumb: "media/photos/aquaventure/thumbs/aef-nassau-aquaventure-08.jpg", title: "Aquaventure 8", category: "Aquaventure" },
+      { type: "photo", src: "media/photos/evening/aef-nassau-evening-01.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-01.jpg", title: "Evening 1", category: "Evening" },
+      { type: "photo", src: "media/photos/evening/aef-nassau-evening-02.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-02.jpg", title: "Evening 2", category: "Evening" },
+      { type: "photo", src: "media/photos/evening/aef-nassau-evening-03.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-03.jpg", title: "Evening 3", category: "Evening" },
+      { type: "photo", src: "media/photos/evening/aef-nassau-evening-04.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-04.jpg", title: "Evening 4", category: "Evening" },
+      { type: "photo", src: "media/photos/evening/aef-nassau-evening-05.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-05.jpg", title: "Evening 5", category: "Evening" },
       // { type: "video", src: "media/videos/highlights.mp4", thumb: "media/photos/highlights.jpg", title: "Event Highlights" },
     ],
   },
