@@ -72,8 +72,13 @@ window.SITE_CONFIG = {
        Video: { type: "video", src: "...", thumb?: "...", title?: "...", duration?: "2:45",
                 description?: "...", download?: "..." }
        - A video's src can be an MP4 you host, or a YouTube / Vimeo link.
-       - "download" is an optional link for the Download button (e.g. a Dropbox
-         file link); without it, YouTube/Vimeo videos show no Download button. */
+       - "download" is the link for the Download button. Paste the Dropbox share
+         link for the video file as-is; the site makes it download directly.
+         Without it, YouTube/Vimeo videos show no Download button.
+       Example:
+       { type: "video", src: "https://vimeo.com/123456789", thumb: "media/photos/....jpg",
+         title: "Nassau 2026 Highlights", duration: "2:48",
+         download: "https://www.dropbox.com/scl/fi/.../highlights.mp4?rlkey=...&dl=0" } */
     items: [
       { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-01.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-01.jpg", title: "Welcome Party 1", category: "Welcome Party" },
       { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-02.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-02.jpg", title: "Welcome Party 2", category: "Welcome Party" },

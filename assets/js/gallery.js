@@ -22,8 +22,16 @@
     if (m) return { kind: "vimeo", url: `https://player.vimeo.com/video/${m[1]}?title=0&byline=0&portrait=0&autoplay=1` };
     return null;
   }
+  // Dropbox share links open a preview page (dl=0); dl=1 makes them download the file directly.
+  function directLink(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (/(^|\.)dropbox\.com$/.test(u.hostname)) { u.searchParams.set("dl", "1"); return u.toString(); }
+    } catch (_) {}
+    return url;
+  }
   // What the Download button points at: an explicit "download" link, else the file itself (not for YouTube/Vimeo).
-  const downloadOf = (it) => it.download || (it.type === "video" && embedOf(it.src) ? null : it.src);
+  const downloadOf = (it) => it.download ? directLink(it.download) : (it.type === "video" && embedOf(it.src) ? null : it.src);
 
   /* ---------- Access gate ---------- */
   const KEY = "aef-gallery-access";
@@ -189,6 +197,8 @@
   async function download(it) {
     const url = downloadOf(it); if (!url) return;
     const name = filename(it, url);
+    // Files on another site (e.g. Dropbox) download straight from there.
+    if (new URL(url, location.href).origin !== location.origin) return trigger(url, name);
     try {
       const res = await fetch(url, { mode: "cors" });
       if (!res.ok) throw new Error(res.status);
