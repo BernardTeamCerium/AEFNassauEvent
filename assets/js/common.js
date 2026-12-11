@@ -14,6 +14,7 @@
   set("[data-hero]", (hero) => {
     const photo = cfg.event.heroImage;
     const layers = [];
+    if (photo) hero.classList.add("has-photo");
     if (photo) layers.push(`<div class="hero-photo" style="background-image:url('${encodeURI(photo)}')"></div>`);
     layers.push('<div class="caustics" aria-hidden="true"><span></span><span></span><span></span></div>');
     layers.push('<img class="hero-mark" src="assets/img/mark.png" alt="" aria-hidden="true">');

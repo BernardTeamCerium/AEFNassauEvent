@@ -45,7 +45,10 @@ a { color: inherit; }
 .hero.full .wrap { width: 100%; }
 .hero.compact .wrap { padding-top: 80px; padding-bottom: 80px; }
 .hero-photo { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(19, 11, 43, .92) 0%, rgba(7, 27, 58, .75) 45%, rgba(7, 27, 58, .25) 100%); }
+.hero-photo { background-position: 62% 45%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(95deg, rgba(19, 11, 43, .86) 0%, rgba(19, 11, 43, .62) 38%, rgba(19, 11, 43, .12) 68%, rgba(19, 11, 43, 0) 100%), linear-gradient(0deg, rgba(19, 11, 43, .55) 0%, rgba(19, 11, 43, 0) 35%); }
+.has-photo .caustics, .has-photo .hero-mark { display: none; }
+@media (max-width: 700px) { .hero-photo { background-position: 58% center; } .hero-photo::after { background: linear-gradient(180deg, rgba(19, 11, 43, .55) 0%, rgba(19, 11, 43, .72) 55%, rgba(19, 11, 43, .9) 100%); } }
 
 /* Moving water light */
 .caustics { position: absolute; inset: -20%; z-index: -1; opacity: .55; filter: blur(40px); pointer-events: none; }

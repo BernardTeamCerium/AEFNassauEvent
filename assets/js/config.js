@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
     /* Optional: a wide photo from the trip (e.g. the resort or the beach) to use
        behind the headline, like "media/photos/hero.jpg". Leave "" for the
        brand-color water background.                                          */
-    heroImage: "",
+    heroImage: "assets/img/hero-atlantis-beach.jpg",
   },
 
   president: {
