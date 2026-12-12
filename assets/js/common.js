@@ -71,7 +71,7 @@
         setTimeout(() => { done = false; }, 500);
       });
       if (frame.dataset.wantSound) { delete frame.dataset.wantSound; play(true); }
-      else if (frame.dataset.inView) play(false);
+      else if (frame.dataset.inView) play(true);
     }).catch(() => {
       // SDK unavailable: fall back to the player's own muted autoplay.
       params.set("autoplay", "1"); params.set("muted", "1");
@@ -83,10 +83,18 @@
       const vio = new IntersectionObserver((es) => es.forEach((e) => {
         if (!e.isIntersecting || started) return;
         frame.dataset.inView = "1"; vio.disconnect();
-        play(false);
+        play(true); // try with sound; browsers that block it fall back to muted + "Tap for sound"
       }), { threshold: 0.5 });
       vio.observe(frame);
     }
+
+    // If the browser forced it to start muted, turn the sound on at the visitor's first tap, click or key press anywhere.
+    const unmuteOnGesture = () => {
+      if (!player || done || sound.hidden) return;
+      ["pointerdown", "keydown", "touchend"].forEach((t) => document.removeEventListener(t, unmuteOnGesture, true));
+      player.setMuted(false).then(() => player.setVolume(1)).then(() => { sound.hidden = true; }).catch(() => {});
+    };
+    ["pointerdown", "keydown", "touchend"].forEach((t) => document.addEventListener(t, unmuteOnGesture, true));
 
     // Lets a click elsewhere (e.g. "Watch the Message") start it with sound.
     frame.playWithSound = () => { if (player) play(true); else frame.dataset.wantSound = "1"; };

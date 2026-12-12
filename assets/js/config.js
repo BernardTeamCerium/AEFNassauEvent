@@ -26,12 +26,14 @@ window.SITE_CONFIG = {
        - "file":    an MP4 you host, e.g. "media/videos/president-thank-you.mp4"
        - "youtube": a YouTube link or ID (unlisted works well)
        - "vimeo":   a Vimeo link or ID (unlisted links keep their /hash part)
-       autoplay: true (Vimeo) starts it muted when it scrolls into view, shows
-       a "Tap for sound" button, and stops back at the start when it ends.    */
+       autoplay: true (Vimeo) starts it with sound when it scrolls into view.
+       Browsers that block sound until the visitor interacts start it muted,
+       show "Tap for sound", and unmute at the first tap or click anywhere.
+       It stops back at the start when it ends.                               */
     video: {
       type: "vimeo",
       src: "https://vimeo.com/1254669731/7b92459df8",
-      autoplay: true, // starts muted when scrolled into view, stops at the end
+      autoplay: true, // plays with sound when scrolled into view, stops at the end
     },
   },
 
