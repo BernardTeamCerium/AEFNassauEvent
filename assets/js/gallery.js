@@ -1,7 +1,7 @@
 /* Event gallery: separate Videos and Photos sections, lightbox viewer, downloads, optional access code. */
 (function () {
   const cfg = window.SITE_CONFIG.gallery;
-  const all = (cfg.items || []).map((it, i) => ({ ...it, title: it.title || (it.type === "video" ? "Video " : "Photo ") + (i + 1) }));
+  const all = (cfg.items || []).map((it, i) => ({ ...it, _autoTitle: !it.title, title: it.title || (it.type === "video" ? "Event Video" : "Photo " + (i + 1)) }));
   const videos = all.filter((i) => i.type === "video");
   const photos = all.filter((i) => i.type !== "video");
 
@@ -18,8 +18,13 @@
   function embedOf(src) {
     let m = String(src).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
     if (m) return { kind: "youtube", url: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&autoplay=1`, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` };
-    m = String(src).match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    if (m) return { kind: "vimeo", url: `https://player.vimeo.com/video/${m[1]}?title=0&byline=0&portrait=0&autoplay=1` };
+    m = String(src).match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/i);
+    if (m) {
+      // Unlisted Vimeo links carry a private hash (vimeo.com/ID/HASH); the player needs it as h=.
+      const h = m[2] || (String(src).match(/[?&]h=([0-9a-f]+)/i) || [])[1];
+      return { kind: "vimeo", id: m[1], hash: h || "", page: `https://vimeo.com/${m[1]}${h ? "/" + h : ""}`,
+               url: `https://player.vimeo.com/video/${m[1]}?${h ? "h=" + h + "&" : ""}title=0&byline=0&portrait=0&dnt=1&autoplay=1` };
+    }
     return null;
   }
   // Dropbox share links open a preview page (dl=0); dl=1 makes them download the file directly.
@@ -106,6 +111,33 @@
           </div>
         </article>`;
     }).join("");
+    videos.forEach((it, i) => fillFromVimeo(it, i));
+  }
+
+  /* Vimeo videos: pull the thumbnail, title and length from Vimeo itself, so a link is all that's needed. */
+  const fmtDur = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
+  function fillFromVimeo(it, i) {
+    const e = embedOf(it.src);
+    if (!e || e.kind !== "vimeo" || (it.thumb && !it._autoTitle && it.duration)) return;
+    fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(e.page)}&width=1280`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((o) => {
+        const card = vgrid.querySelector(`[data-v="${i}"]`); if (!card) return;
+        if (!it.thumb && o.thumbnail_url) {
+          it.thumb = o.thumbnail_url;
+          card.insertAdjacentHTML("afterbegin", `<img src="${esc(o.thumbnail_url)}" alt="" loading="lazy">`);
+        }
+        if (it._autoTitle && o.title) {
+          it.title = o.title.replace(/\.(mp4|mov|m4v)$/i, "").replace(/^aef-nassau-\d*-?/i, "").replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).trim() || it.title;
+          card.closest(".v-card").querySelector("h3").textContent = it.title;
+          card.setAttribute("aria-label", "Play " + it.title);
+        }
+        if (!it.duration && o.duration) {
+          it.duration = fmtDur(o.duration);
+          card.insertAdjacentHTML("beforeend", `<span class="v-dur">${esc(it.duration)}</span>`);
+        }
+      })
+      .catch(() => {});
   }
   vgrid.addEventListener("click", (e) => {
     const d = e.target.closest("[data-vdl]"); if (d) return download(videos[+d.dataset.vdl]);
