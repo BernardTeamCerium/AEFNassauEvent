@@ -92,6 +92,7 @@ window.SITE_CONFIG = {
       { type: "video", src: "https://vimeo.com/1254817177/05e5052ea8" },
       { type: "video", src: "https://vimeo.com/1254817182/71324f627d" },
       { type: "video", src: "https://vimeo.com/1254817170/0e4697ec3d" },
+      { type: "video", src: "https://vimeo.com/1254817107/c9b127c186" },
       { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-01.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-01.jpg", title: "Welcome Party 1", category: "Welcome Party" },
       { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-02.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-02.jpg", title: "Welcome Party 2", category: "Welcome Party" },
       { type: "photo", src: "media/photos/welcome-party/aef-nassau-welcome-party-03.jpg", thumb: "media/photos/welcome-party/thumbs/aef-nassau-welcome-party-03.jpg", title: "Welcome Party 3", category: "Welcome Party" },
