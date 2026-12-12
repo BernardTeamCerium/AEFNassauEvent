@@ -46,23 +46,12 @@
 
         <div id="gallery" hidden>
           <nav class="jump" aria-label="Gallery sections">
-            <a href="#videos">Videos <span id="jump-videos"></span></a>
             <a href="#photos">Photos <span id="jump-photos"></span></a>
+            <a href="#videos">Videos <span id="jump-videos"></span></a>
             <a class="btn btn-dark" id="download-all" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> Download all</a>
           </nav>
 
           <div class="media-sections" id="media-sections">
-            <section class="media-section" id="videos" aria-labelledby="videos-title">
-              <div class="section-head">
-                <div>
-                  <span class="label">Watch</span>
-                  <h2 id="videos-title">Event <strong>Videos</strong></h2>
-                </div>
-                <span class="count" id="video-count"></span>
-              </div>
-              <div class="video-grid" id="video-grid"></div>
-            </section>
-
             <section class="media-section" id="photos" aria-labelledby="photos-title">
               <div class="section-head">
                 <div>
@@ -75,6 +64,17 @@
                 <span class="count" id="count"></span>
               </div>
               <div class="grid" id="grid"></div>
+            </section>
+
+            <section class="media-section" id="videos" aria-labelledby="videos-title">
+              <div class="section-head">
+                <div>
+                  <span class="label">Watch</span>
+                  <h2 id="videos-title">Event <strong>Videos</strong></h2>
+                </div>
+                <span class="count" id="video-count"></span>
+              </div>
+              <div class="video-grid" id="video-grid"></div>
             </section>
           </div>
         </div>
