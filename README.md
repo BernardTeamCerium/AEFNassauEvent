@@ -1,6 +1,6 @@
-# Allied Elite Financial — Nassau Event Thank-You Site
+# Allied Elite Financial — Atlantis Event Thank-You Site
 
-A static two-page site with an Atlantis / Nassau, Bahamas theme:
+A static two-page site with an Atlantis Paradise Island theme:
 
 - **`index.html`**: thank-you page with the President's video message and a button to the gallery.
 - **`gallery.html`**: event photos and videos. Guests can filter, view full-screen (arrow keys / swipe) and download.

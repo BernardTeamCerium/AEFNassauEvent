@@ -224,7 +224,7 @@
   function filename(it, url) {
     const fromUrl = decodeURIComponent(String(url).split(/[?#]/)[0].split("/").pop() || "");
     if (/\.\w{2,5}$/.test(fromUrl)) return fromUrl;
-    return (it.title || "aef-nassau").replace(/[^\w-]+/g, "-") + (it.type === "video" ? ".mp4" : ".jpg");
+    return (it.title || "aef-atlantis").replace(/[^\w-]+/g, "-") + (it.type === "video" ? ".mp4" : ".jpg");
   }
   async function download(it) {
     const url = downloadOf(it); if (!url) return;

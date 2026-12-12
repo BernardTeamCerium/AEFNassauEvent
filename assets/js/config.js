@@ -5,9 +5,9 @@ window.SITE_CONFIG = {
   company: "Allied Elite Financial",
 
   event: {
-    title: "Nassau 2026",
+    title: "Atlantis 2026",
     venue: "Atlantis Paradise Island",
-    location: "Nassau, Bahamas",
+    location: "The Bahamas",
     dates: "December 2026",
     /* Optional: a wide photo from the trip (e.g. the resort or the beach) to use
        behind the headline, like "media/photos/hero.jpg". Leave "" for the
@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
     title: "President, Allied Elite Financial",
     message:
       "Thank you for joining us in paradise. Your dedication made this year " +
-      "extraordinary, and celebrating it together in Nassau was an honor.",
+      "extraordinary, and celebrating it together at Atlantis was an honor.",
 
     /* The thank-you video. Pick ONE type:
        - "file":    an MP4 you host, e.g. "media/videos/president-thank-you.mp4"
@@ -78,7 +78,7 @@ window.SITE_CONFIG = {
          Without it, YouTube/Vimeo videos show no Download button.
        Example:
        { type: "video", src: "https://vimeo.com/123456789", thumb: "media/photos/....jpg",
-         title: "Nassau 2026 Highlights", duration: "2:48",
+         title: "Atlantis 2026 Highlights", duration: "2:48",
          download: "https://www.dropbox.com/scl/fi/.../highlights.mp4?rlkey=...&dl=0" } */
     items: [
       // { type: "video", src: "media/videos/highlights.mp4", thumb: "media/photos/highlights.jpg", title: "Event Highlights" },
