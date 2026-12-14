@@ -207,8 +207,7 @@ window.SITE_CONFIG = {
       { type: "photo", src: "media/photos/evening/aef-nassau-evening-23.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-23.jpg", title: "Evening 21", category: "Evening" },
       { type: "photo", src: "media/photos/evening/aef-nassau-evening-24.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-24.jpg", title: "Evening 22", category: "Evening" },
       { type: "photo", src: "media/photos/evening/aef-nassau-evening-25.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-25.jpg", title: "Evening 23", category: "Evening" },
-      { type: "photo", src: "media/photos/evening/aef-nassau-evening-29.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-29.jpg", title: "Evening 24", category: "Evening" },
-      { type: "photo", src: "media/photos/evening/aef-nassau-evening-30.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-30.jpg", title: "Evening 25", category: "Evening" },
+      { type: "photo", src: "media/photos/evening/aef-nassau-evening-30.jpg", thumb: "media/photos/evening/thumbs/aef-nassau-evening-30.jpg", title: "Evening 24", category: "Evening" },
     ],
   },
 };
