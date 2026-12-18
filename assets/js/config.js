@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
        It stops back at the start when it ends.                               */
     video: {
       type: "vimeo",
-      src: "https://vimeo.com/1254669731/7b92459df8",
+      src: "https://vimeo.com/1256503627",
       autoplay: true, // plays with sound when scrolled into view, stops at the end
     },
   },
